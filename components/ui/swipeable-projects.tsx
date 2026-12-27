@@ -1,11 +1,11 @@
 'use client';
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef } from 'react';
 import { Card } from '@/components/ui/card';
 import { ProgressiveImage } from '@/components/ui/progressive-image';
 import { LiveDemoBadges } from '@/components/ui/live-demo-badges';
 import { TechnologyBadge } from '@/components/ui/badge';
 import { Badge } from '@/components/ui/badge';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowUpRight, ChevronLeft, ChevronRight, Clock, User, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/components/language-provider';
 
@@ -23,8 +23,9 @@ export interface Project {
   demoUrl?: string;
   sourceUrl?: string;
   caseStudyUrl?: string;
-  caseStudyData?: any;
+  caseStudyData?: unknown;
   caseStudyKey?: string;
+  key?: string;
   role?: string;
   duration?: string;
   teamSize?: string;
@@ -108,7 +109,7 @@ export function SwipeableProjects({ projects, className = '', onCardClick }: Swi
           }}
         >
           {projects.map((project, index) => (
-            <div key={index} className="w-full flex-shrink-0">
+            <div key={index} className="w-full shrink-0">
               <div className="px-4">
                 <ProjectCard project={project} onCardClick={onCardClick} />
               </div>
@@ -117,13 +118,15 @@ export function SwipeableProjects({ projects, className = '', onCardClick }: Swi
         </div>
 
         {/* Navigation Dots */}
-        <div className="flex justify-center mt-4 space-x-2">
-          {projects.map((_, index) => (
+        <div className="mt-4 flex items-center justify-center gap-1.5">
+          {projects.map((project, index) => (
             <button
               key={index}
+              type="button"
+              aria-label={project.title}
               onClick={() => setCurrentIndex(index)}
-              className={`w-2 h-2 rounded-full transition-colors ${
-                index === currentIndex ? 'bg-primary' : 'bg-muted-foreground/30'
+              className={`h-1.5 rounded-full transition-all duration-300 ${
+                index === currentIndex ? 'w-6 bg-primary' : 'w-1.5 bg-muted-foreground/30'
               }`}
             />
           ))}
@@ -133,9 +136,10 @@ export function SwipeableProjects({ projects, className = '', onCardClick }: Swi
         {currentIndex > 0 && (
           <Button
             variant="outline"
-            size="sm"
-            className="absolute left-2 top-1/2 transform -translate-y-1/2 bg-background/80 backdrop-blur-sm"
+            size="icon"
+            className="absolute left-2 top-1/2 h-9 w-9 -translate-y-1/2 rounded-full bg-background/90 shadow-md backdrop-blur"
             onClick={goToPrev}
+            aria-label="Previous project"
           >
             <ChevronLeft className="h-4 w-4" />
           </Button>
@@ -144,9 +148,10 @@ export function SwipeableProjects({ projects, className = '', onCardClick }: Swi
         {currentIndex < projects.length - 1 && (
           <Button
             variant="outline"
-            size="sm"
-            className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-background/80 backdrop-blur-sm"
+            size="icon"
+            className="absolute right-2 top-1/2 h-9 w-9 -translate-y-1/2 rounded-full bg-background/90 shadow-md backdrop-blur"
             onClick={goToNext}
+            aria-label="Next project"
           >
             <ChevronRight className="h-4 w-4" />
           </Button>
@@ -174,14 +179,13 @@ function ProjectCard({ project, onCardClick }: ProjectCardProps) {
     sourceUrl,
     caseStudyUrl,
     caseStudyData,
-    caseStudyKey,
     role,
     duration,
     teamSize,
     impact,
     metrics,
     key: projectKey
-  } = project as any;
+  } = project;
   
   const handleProjectClick = (e: React.MouseEvent) => {
     const target = e.target as HTMLElement;
@@ -199,141 +203,164 @@ function ProjectCard({ project, onCardClick }: ProjectCardProps) {
 
   return (
     <Card
-      className={`overflow-hidden group h-full flex flex-col card-hover border-2 transition-all duration-300 ${caseStudyData ? 'cursor-pointer' : ''}`}
+      className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border bg-card/70 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl ${
+        caseStudyData ? 'cursor-pointer' : ''
+      }`}
       data-case-study={caseStudyData ? 'true' : 'false'}
       data-project-title={title}
       data-project-key={project.caseStudyKey}
       onClick={handleProjectClick}
     >
-      {/* Картинка — если есть caseStudyData, нет <a>, если нет — оставить <a> */}
+      {/* Обложка проекта */}
       {caseStudyData ? (
-        <div className="aspect-video w-full overflow-hidden">
+        <div className="relative aspect-video w-full overflow-hidden bg-muted">
           <ProgressiveImage
             src={imageUrl || '/placeholder.svg'}
             alt={title}
             width={400}
             height={200}
             priority={true}
-            className="transition-all hover:scale-105"
+            className="h-full w-full transition-transform duration-500 group-hover:scale-105"
           />
+          <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-background/80 via-background/10 to-transparent" />
         </div>
       ) : (
         <a
           href={href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="block focus:outline-none flex-shrink-0"
+          target={href?.startsWith('/') ? undefined : '_blank'}
+          rel={href?.startsWith('/') ? undefined : 'noopener noreferrer'}
+          className="relative block aspect-video w-full shrink-0 overflow-hidden bg-muted focus:outline-none"
         >
-          <div className="aspect-video w-full overflow-hidden">
-            <ProgressiveImage
-              src={imageUrl || '/placeholder.svg'}
-              alt={title}
-              width={400}
-              height={200}
-              priority={true}
-              className="transition-all hover:scale-105"
-            />
-          </div>
+          <ProgressiveImage
+            src={imageUrl || '/placeholder.svg'}
+            alt={title}
+            width={400}
+            height={200}
+            priority={true}
+            className="h-full w-full transition-transform duration-500 group-hover:scale-105"
+          />
+          <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-background/80 via-background/10 to-transparent" />
         </a>
       )}
 
-      <div className="p-4 md:p-6 flex-1 flex flex-col">
+      <div className="flex flex-1 flex-col p-5 md:p-6">
         {/* Live Demo Badges — добавляем className для поиска и предотвращения клика */}
-        <div className="px-0 pt-0 pb-3">
-          <LiveDemoBadges 
-            demoUrl={demoUrl} 
-            sourceUrl={sourceUrl} 
+        <div className="mb-3">
+          <LiveDemoBadges
+            demoUrl={demoUrl}
+            sourceUrl={sourceUrl}
             caseStudyUrl={caseStudyUrl}
-            classNameBadgeDemo="badge-demo" 
-            classNameBadgeSource="badge-source" 
+            projectKey={projectKey}
+            classNameBadgeDemo="badge-demo"
+            classNameBadgeSource="badge-source"
           />
         </div>
         <div className="min-w-0 flex-1">
-          <h3 className="text-lg md:text-xl font-semibold mb-2 leading-tight">
+          <h3 className="mb-3 text-lg font-semibold leading-tight md:text-xl">
             {caseStudyData ? (
-              <span className="transition-colors hover:text-foreground/80 hover:border-b-2 cursor-pointer block">{title}</span>
+              <span className="block cursor-pointer transition-colors group-hover:text-primary">
+                {title}
+              </span>
             ) : (
               <a
                 href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="transition-colors hover:text-foreground/80 hover:border-b-2 block"
+                target={href?.startsWith('/') ? undefined : '_blank'}
+                rel={href?.startsWith('/') ? undefined : 'noopener noreferrer'}
+                className="block transition-colors group-hover:text-primary"
               >
                 {title}
               </a>
             )}
           </h3>
-          {/* Метрики проекта - мобильная оптимизация */}
+          {/* Роль, сроки, команда */}
           {(role || duration || teamSize) && (
-            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2 sm:gap-4 mb-3 text-sm text-muted-foreground">
+            <div className="mb-3 flex flex-wrap gap-1.5 text-xs text-muted-foreground">
               {role && (
-                <div className="flex items-center gap-1">
-                  <span className="font-medium text-xs">{labels.role}:</span>
-                  <Badge variant="outline" className="text-xs px-2 py-0.5">
-                    {role}
-                  </Badge>
-                </div>
+                <span className="inline-flex items-center gap-1.5 rounded-full border bg-muted/40 px-2.5 py-1">
+                  <User className="h-3 w-3 shrink-0" />
+                  <span className="font-medium text-foreground/80">
+                    {labels.role}: {role}
+                  </span>
+                </span>
               )}
               {duration && (
-                <div className="flex items-center gap-1">
-                  <span className="font-medium text-xs">{labels.duration}:</span>
-                  <span className="text-xs">{duration}</span>
-                </div>
+                <span className="inline-flex items-center gap-1.5 rounded-full border bg-muted/40 px-2.5 py-1">
+                  <Clock className="h-3 w-3 shrink-0" />
+                  {duration}
+                </span>
               )}
               {teamSize && (
-                <div className="flex items-center gap-1">
-                  <span className="font-medium text-xs">{labels.team}:</span>
-                  <span className="text-xs">{teamSize}</span>
-                </div>
+                <span className="inline-flex items-center gap-1.5 rounded-full border bg-muted/40 px-2.5 py-1">
+                  <Users className="h-3 w-3 shrink-0" />
+                  {teamSize}
+                </span>
               )}
             </div>
           )}
 
           {impact && (
-            <div className="mb-3 p-2.5 md:p-3 bg-muted/50 rounded-lg">
-              <p className="text-xs md:text-sm font-medium text-primary mb-1">{labels.impact}:</p>
-              <p className="text-xs md:text-sm text-muted-foreground leading-relaxed">{impact}</p>
+            <div className="mb-3 rounded-xl border-l-2 border-primary bg-primary/5 p-3">
+              <p className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-primary">
+                {labels.impact}
+              </p>
+              <p className="text-xs leading-relaxed text-muted-foreground md:text-sm">{impact}</p>
             </div>
           )}
 
           {metrics && metrics.length > 0 && (
-            <div className="mb-3">
-              <div className="flex flex-wrap gap-1.5 md:gap-2">
-                {metrics.map((metric: string, index: number) => (
-                  <Badge
-                    key={index}
-                    variant="secondary"
-                    className="text-xs bg-primary/10 text-primary border-primary/20 px-2 py-0.5"
-                  >
-                    {metric}
-                  </Badge>
-                ))}
-              </div>
+            <div className="mb-3 flex flex-wrap gap-1.5">
+              {metrics.map((metric: string, index: number) => (
+                <Badge
+                  key={index}
+                  variant="secondary"
+                  className="rounded-full border-primary/20 bg-primary/10 px-2.5 py-0.5 text-[11px] text-primary"
+                >
+                  {metric}
+                </Badge>
+              ))}
             </div>
           )}
 
-          <p className="text-sm md:text-base text-muted-foreground mb-4 leading-relaxed flex-1">
-            {description}
-          </p>
+          <p className="mb-4 flex-1 text-sm leading-relaxed text-muted-foreground">{description}</p>
         </div>
 
-        {/* Технологии - мобильная оптимизация */}
-        <div className="flex flex-wrap gap-1.5 md:gap-2 mt-auto">
-          {technologies.slice(0, 6).map((tech: { name: string; level: 'beginner' | 'intermediate' | 'advanced' | 'expert'; description?: string; projects?: number; }, i: number) => (
-            <TechnologyBadge
-              key={i}
-              technology={tech.name}
-              level={tech.level}
-              description={tech.description}
-              projects={tech.projects || 1}
-              variant="secondary"
-            />
-          ))}
-          {technologies.length > 6 && (
-            <Badge variant="outline" className="text-xs">
-              +{technologies.length - 6}
-            </Badge>
-          )}
+        <div className="mt-auto space-y-3">
+          {/* Технологии */}
+          <div className="flex flex-wrap gap-1.5">
+            {technologies
+              .slice(0, 6)
+              .map(
+                (
+                  tech: {
+                    name: string;
+                    level: 'beginner' | 'intermediate' | 'advanced' | 'expert';
+                    description?: string;
+                    projects?: number;
+                  },
+                  i: number,
+                ) => (
+                  <TechnologyBadge
+                    key={i}
+                    technology={tech.name}
+                    level={tech.level}
+                    description={tech.description}
+                    projects={tech.projects || 1}
+                    variant="secondary"
+                  />
+                ),
+              )}
+            {technologies.length > 6 && (
+              <Badge variant="outline" className="rounded-full text-xs">
+                +{technologies.length - 6}
+              </Badge>
+            )}
+          </div>
+          {caseStudyData ? (
+            <div className="flex items-center justify-between border-t pt-3 text-xs font-medium text-primary">
+              {labels.caseStudyHint}
+              <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </div>
+          ) : null}
         </div>
       </div>
     </Card>

@@ -45,18 +45,20 @@ export function LiveDev({
         | undefined;
       const paint = performance.getEntriesByType('paint') as PerformanceEntry[];
       const fcpEntry = paint.find((e) => e.name === 'first-contentful-paint');
-      setPerf({
-        ttfb: nav ? nav.responseStart : undefined,
-        domContentLoaded: nav ? nav.domContentLoadedEventEnd : undefined,
-        load: nav ? nav.loadEventEnd : undefined,
-        fcp: fcpEntry ? (fcpEntry as any).startTime : undefined,
+      queueMicrotask(() => {
+        setPerf({
+          ttfb: nav ? nav.responseStart : undefined,
+          domContentLoaded: nav ? nav.domContentLoadedEventEnd : undefined,
+          load: nav ? nav.loadEventEnd : undefined,
+          fcp: fcpEntry?.startTime,
+        });
       });
     } catch {}
   }, [open]);
 
   return (
     <>
-      <div className={inline ? undefined : 'fixed right-4 bottom-4 z-[60]'}>
+      <div className={inline ? undefined : 'fixed right-4 bottom-4 z-60'}>
         <Button
           variant="outline"
           size="icon"
@@ -72,8 +74,8 @@ export function LiveDev({
         <div
           className={
             inline
-              ? 'fixed right-4 top-16 z-[60] w-[340px] max-w-[90vw]'
-              : 'fixed right-4 bottom-16 z-[60] w-[340px] max-w-[90vw]'
+              ? 'fixed right-4 top-16 z-60 w-[340px] max-w-[90vw]'
+              : 'fixed right-4 bottom-16 z-60 w-[340px] max-w-[90vw]'
           }
         >
           <Card className="p-4 space-y-3 text-sm">

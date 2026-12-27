@@ -1,7 +1,7 @@
 let userConfig = undefined
 try {
   userConfig = await import('./v0-user-next.config')
-} catch (e) {
+} catch {
   // ignore error
 }
 
@@ -29,11 +29,6 @@ const nextConfig = {
       },
     ],
     formats: ['image/webp', 'image/avif'],
-  },
-  experimental: {
-    webpackBuildWorker: true,
-    parallelServerBuildTraces: true,
-    parallelServerCompiles: true,
   },
   async headers() {
     const isProd = process.env.NODE_ENV === 'production'
@@ -92,16 +87,6 @@ const nextConfig = {
         // Все страницы
         source: '/(.*)',
         headers: securityHeaders,
-      },
-      {
-        // Статика Next: агрессивный кэш
-        source: '/_next/static/(.*)',
-        headers: [
-          {
-            key: 'Cache-Control',
-            value: 'public, max-age=31536000, immutable',
-          },
-        ],
       },
     ]
   },

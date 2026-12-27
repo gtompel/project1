@@ -18,6 +18,7 @@ export const en: TranslationSchema = {
       { href: '#skills', label: 'Skills' },
       { href: '#experience', label: 'Experience' },
       { href: '#projects', label: 'Projects' },
+      { href: '#testimonials', label: 'Testimonials' },
       { href: '#contact', label: 'Contact' },
     ],
   },
@@ -27,6 +28,7 @@ export const en: TranslationSchema = {
       { id: 'skills', label: 'Skills' },
       { id: 'experience', label: 'Experience' },
       { id: 'projects', label: 'Projects' },
+      { id: 'testimonials', label: 'Testimonials' },
       { id: 'contact', label: 'Contact' },
     ],
   },
@@ -36,6 +38,9 @@ export const en: TranslationSchema = {
     description: 'I craft modern web applications focused on performance and user experience',
     primaryCta: 'Get in touch',
     secondaryCta: 'View projects',
+    badge: 'Open to opportunities',
+    scrollHint: 'Scroll down',
+    focus: 'Performance & UX',
   },
   summary: {
     title: 'Key metrics',
@@ -47,6 +52,7 @@ export const en: TranslationSchema = {
       { key: 'relocation', label: 'relocation', value: '✓' },
     ],
     technologiesIntro: 'Top technologies',
+    topTechnologies: ['Next.js', 'React', 'TypeScript', 'Node.js', 'PostgreSQL'],
   },
   about: {
     sectionTitle: 'About me',
@@ -76,6 +82,7 @@ export const en: TranslationSchema = {
     categories: [
       {
         title: 'Frontend',
+        icon: 'frontend',
         items: [
           'JavaScript',
           'TypeScript',
@@ -90,10 +97,12 @@ export const en: TranslationSchema = {
       },
       {
         title: 'Backend',
+        icon: 'backend',
         items: ['Node.js', 'Nest.js', 'Express', 'PostgreSQL', 'SQLite', 'REST API'],
       },
       {
         title: 'DevOps',
+        icon: 'devops',
         items: ['Git', 'Docker', 'Nginx', 'Linux', 'CI/CD'],
       },
     ],
@@ -173,6 +182,7 @@ export const en: TranslationSchema = {
       duration: 'Timeline',
       team: 'Team',
       impact: 'Impact',
+      caseStudyHint: 'Open case study',
     },
     list: [
       {
@@ -331,6 +341,29 @@ export const en: TranslationSchema = {
   },
   contact: {
     sectionTitle: 'Contact me',
+    links: [
+      {
+        id: 'email',
+        label: 'Email',
+        value: 'quimpik@yandex.ru',
+        href: 'mailto:quimpik@yandex.ru',
+        icon: 'mail',
+      },
+      {
+        id: 'telegram',
+        label: 'Telegram',
+        value: '@gtompel',
+        href: 'https://t.me/gtompel',
+        icon: 'send',
+      },
+      {
+        id: 'github',
+        label: 'GitHub',
+        value: 'github.com/gtompel',
+        href: 'https://github.com/gtompel',
+        icon: 'github',
+      },
+    ],
     description: 'Interested in working together? Reach out in any convenient channel',
     form: {
       nameLabel: 'Name',
@@ -358,8 +391,8 @@ export const en: TranslationSchema = {
     github: 'GitHub',
     cv: 'CV',
     editCV: 'Edit CV',
-    hideTestimonials: 'Hide testimonials',
-    showTestimonials: 'Show testimonials',
+    editPortfolio: 'Edit portfolio',
+
     downloadSuccessTitle: 'CV downloaded',
     downloadSuccessDescription: 'HTML file saved to downloads',
     downloadErrorTitle: 'Download error',

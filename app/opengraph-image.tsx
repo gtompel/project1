@@ -1,6 +1,5 @@
 import { ImageResponse } from 'next/og';
 
-export const runtime = 'edge';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -22,7 +21,7 @@ export default async function OGImage() {
     >
       <div
         style={{
-          display: 'inline-flex',
+          display: 'flex',
           padding: '8px 12px',
           borderRadius: 999,
           background: 'rgba(255,255,255,0.08)',

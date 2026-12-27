@@ -2,13 +2,13 @@
 
 import { useState } from 'react';
 import { Elements } from '@stripe/react-stripe-js';
-import { loadStripe } from '@stripe/stripe-js';
+import { loadStripe, type StripeElementsOptions } from '@stripe/stripe-js';
 import { ReactNode } from 'react';
 
 // Define the props interface for the Stripe component
 interface StripeProps {
   children: ReactNode; // This will hold any valid React children
-  options?: any; // Optional property, specify the correct type if known
+  options?: StripeElementsOptions; // Optional property, specify the correct type if known
   className?: string; // Optional property for class names
 }
 

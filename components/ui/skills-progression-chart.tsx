@@ -1,9 +1,8 @@
 'use client';
 import React from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Progress } from '@/components/ui/progress';
-import { TrendingUp, Calendar, Star } from 'lucide-react';
+import { CalendarDays, TrendingUp } from 'lucide-react';
 
 interface SkillProgression {
   skill: string;
@@ -87,96 +86,86 @@ export function SkillsProgressionChart({ className = '' }: SkillsProgressionChar
     return 'Начинающий';
   };
 
-  const getLevelColor = (level: number) => {
-    if (level >= 9) return 'bg-green-500';
-    if (level >= 7) return 'bg-blue-500';
-    if (level >= 5) return 'bg-yellow-500';
-    return 'bg-gray-500';
-  };
+  const sortedYears = Object.entries(skillsByYear).sort(
+    ([a], [b]) => parseInt(a) - parseInt(b),
+  );
+  const averageLevel = Math.round(
+    skillProgression.reduce((sum, skill) => sum + skill.level, 0) / skillProgression.length,
+  );
+  const expertSkills = skillProgression.filter((skill) => skill.level >= 8).length;
+  const yearsCount = new Set(skillProgression.map((skill) => skill.year)).size;
+
+  const summaryStats = [
+    { value: skillProgression.length, label: 'Навыков освоено' },
+    { value: `${averageLevel}/10`, label: 'Средний уровень' },
+    { value: expertSkills, label: 'Экспертных навыков' },
+    { value: yearsCount, label: 'Лет опыта' },
+  ];
 
   return (
-    <Card className={className}>
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <TrendingUp className="h-5 w-5 text-primary" />
-          Рост навыков со временем
-        </CardTitle>
-      </CardHeader>
-      <CardContent>
-        <div className="space-y-6">
-          {Object.entries(skillsByYear)
-            .sort(([a], [b]) => parseInt(a) - parseInt(b))
-            .map(([year, skills]) => (
-              <div key={year} className="space-y-3">
-                <div className="flex items-center gap-2">
-                  <Calendar className="h-4 w-4 text-muted-foreground" />
-                  <h3 className="font-semibold">{year} год</h3>
-                  <Badge variant="outline" className="ml-auto">
-                    {skills.length} навыков
-                  </Badge>
-                </div>
+    <Card className={`overflow-hidden rounded-2xl border bg-card/70 shadow-sm backdrop-blur ${className}`}>
+      <div className="flex items-center gap-3 border-b bg-muted/30 px-5 py-4 md:px-6">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/20">
+          <TrendingUp className="h-5 w-5" />
+        </span>
+        <div>
+          <h3 className="text-base font-semibold md:text-lg">Рост навыков со временем</h3>
+          <p className="text-xs text-muted-foreground">Как развивался стек с 2018 года</p>
+        </div>
+      </div>
+      <CardContent className="p-5 md:p-6">
+        <div className="space-y-8">
+          {sortedYears.map(([year, skills]) => (
+            <div key={year} className="grid gap-3 md:grid-cols-[110px_1fr] md:gap-6">
+              <div className="flex items-center gap-2 md:flex-col md:items-start md:pt-1">
+                <span className="flex items-center gap-1.5 text-xl font-bold tracking-tight text-primary">
+                  <CalendarDays className="h-4 w-4" />
+                  {year}
+                </span>
+                <Badge variant="secondary" className="rounded-full text-[11px]">
+                  {skills.length} навыков
+                </Badge>
+              </div>
 
-                <div className="grid gap-3">
-                  {skills.map((skill, index) => (
-                    <div key={index} className="space-y-2">
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-2">
-                          <span className="font-medium">{skill.skill}</span>
-                          <Badge variant="secondary" className="text-xs">
-                            {getLevelLabel(skill.level)}
-                          </Badge>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <span className="text-sm text-muted-foreground">{skill.level}/10</span>
-                          <div
-                            className={`w-3 h-3 rounded-full ${getLevelColor(skill.level)}`}
-                          ></div>
-                        </div>
-                      </div>
-
-                      <Progress value={skill.level * 10} className="h-2" />
-
-                      <p className="text-xs text-muted-foreground">{skill.description}</p>
+              <div className="grid gap-3 sm:grid-cols-2">
+                {skills.map((skill, index) => (
+                  <div
+                    key={index}
+                    className="rounded-xl border bg-background/60 p-3.5 transition-all duration-300 hover:border-primary/30 hover:shadow-sm"
+                  >
+                    <div className="mb-2 flex items-center justify-between gap-2">
+                      <span className="text-sm font-semibold">{skill.skill}</span>
+                      <span className="shrink-0 rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-medium text-primary">
+                        {getLevelLabel(skill.level)}
+                      </span>
                     </div>
-                  ))}
-                </div>
-              </div>
-            ))}
-
-          {/* Итоговые показатели */}
-          <div className="pt-4 border-t">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              <div className="text-center p-3 bg-muted/50 rounded-lg">
-                <div className="text-2xl font-bold text-primary">{skillProgression.length}</div>
-                <div className="text-sm text-muted-foreground">Навыков освоено</div>
-              </div>
-
-              <div className="text-center p-3 bg-muted/50 rounded-lg">
-                <div className="text-2xl font-bold text-primary">
-                  {Math.round(
-                    skillProgression.reduce((sum, skill) => sum + skill.level, 0) /
-                      skillProgression.length,
-                  )}
-                  /10
-                </div>
-                <div className="text-sm text-muted-foreground">Средний уровень</div>
-              </div>
-
-              <div className="text-center p-3 bg-muted/50 rounded-lg">
-                <div className="text-2xl font-bold text-primary">
-                  {skillProgression.filter((skill) => skill.level >= 8).length}
-                </div>
-                <div className="text-sm text-muted-foreground">Экспертных навыков</div>
-              </div>
-
-              <div className="text-center p-3 bg-muted/50 rounded-lg">
-                <div className="text-2xl font-bold text-primary">
-                  {new Set(skillProgression.map((skill) => skill.year)).size}
-                </div>
-                <div className="text-sm text-muted-foreground">Лет опыта</div>
+                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
+                      <div
+                        className="h-full rounded-full bg-linear-to-r from-primary to-violet-500 dark:to-[#ff79c6]"
+                        style={{ width: `${skill.level * 10}%` }}
+                      />
+                    </div>
+                    <div className="mt-2 flex items-center justify-between gap-2">
+                      <p className="text-xs text-muted-foreground">{skill.description}</p>
+                      <span className="shrink-0 text-xs font-medium text-muted-foreground">
+                        {skill.level}/10
+                      </span>
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
-          </div>
+          ))}
+        </div>
+
+        {/* Итоговые показатели */}
+        <div className="mt-8 grid grid-cols-2 gap-3 border-t pt-6 md:grid-cols-4">
+          {summaryStats.map((stat) => (
+            <div key={stat.label} className="rounded-xl border bg-muted/30 p-4 text-center">
+              <div className="text-2xl font-bold text-primary">{stat.value}</div>
+              <div className="mt-1 text-xs text-muted-foreground">{stat.label}</div>
+            </div>
+          ))}
         </div>
       </CardContent>
     </Card>

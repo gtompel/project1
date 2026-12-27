@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="600" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="55%" stop-color="#14b8a6"/>
+      <stop offset="100%" stop-color="#22c55e"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.2" r="0.75">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.1" cy="0.95" r="0.6">
+      <stop offset="0%" stop-color="#064e3b" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#064e3b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect width="800" height="600" fill="url(#glow)"/>
+  <rect width="800" height="600" fill="url(#glow2)"/>
+
+  <circle cx="400" cy="300" r="230" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2"/>
+  <circle cx="400" cy="300" r="180" fill="#ffffff" fill-opacity="0.08"/>
+
+  <ellipse cx="400" cy="500" rx="190" ry="26" fill="#064e3b" fill-opacity="0.28"/>
+
+  <!-- сидящий в позе лотоса -->
+  <g fill="#ffffff">
+    <!-- скрещённые ноги -->
+    <path d="M400 420 C 330 420 280 460 240 480 C 210 494 220 512 260 512 L 540 512 C 580 512 590 494 560 480 C 520 460 470 420 400 420 Z"/>
+    <!-- корпус -->
+    <path d="M400 260 C 440 260 462 300 462 350 C 462 400 440 430 400 430 C 360 430 338 400 338 350 C 338 300 360 260 400 260 Z"/>
+    <!-- руки -->
+    <path d="M362 300 C 320 320 290 380 270 430 C 262 450 280 458 292 442 C 314 410 344 360 372 336 Z"/>
+    <path d="M438 300 C 480 320 510 380 530 430 C 538 450 520 458 508 442 C 486 410 456 360 428 336 Z"/>
+    <!-- голова -->
+    <circle cx="400" cy="208" r="44"/>
+  </g>
+  <!-- аура -->
+  <circle cx="400" cy="208" r="60" fill="none" stroke="#ffffff" stroke-opacity="0.4" stroke-width="4"/>
+  <path d="M560 150 l18 -30 l14 24 l20 -36 l10 42" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="210" cy="170" r="10" fill="#ffffff" fill-opacity="0.4"/>
+  <circle cx="650" cy="300" r="7" fill="#ffffff" fill-opacity="0.35"/>
+</svg>

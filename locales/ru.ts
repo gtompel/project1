@@ -16,6 +16,7 @@ export const ru = {
       { href: '#skills', label: 'Навыки' },
       { href: '#experience', label: 'Опыт' },
       { href: '#projects', label: 'Проекты' },
+      { href: '#testimonials', label: 'Отзывы' },
       { href: '#contact', label: 'Контакты' },
     ],
   },
@@ -25,6 +26,7 @@ export const ru = {
       { id: 'skills', label: 'Навыки' },
       { id: 'experience', label: 'Опыт' },
       { id: 'projects', label: 'Проекты' },
+      { id: 'testimonials', label: 'Отзывы' },
       { id: 'contact', label: 'Контакты' },
     ],
   },
@@ -35,6 +37,9 @@ export const ru = {
       'Создаю современные веб-приложения с акцентом на производительность и пользовательский опыт',
     primaryCta: 'Связаться',
     secondaryCta: 'Мои проекты',
+    badge: 'Открыт к предложениям',
+    scrollHint: 'Листайте вниз',
+    focus: 'Производительность и UX',
   },
   summary: {
     title: 'Ключевые показатели',
@@ -46,6 +51,7 @@ export const ru = {
       { key: 'relocation', label: 'релокация', value: '✓' },
     ],
     technologiesIntro: 'Топ технологий',
+    topTechnologies: ['Next.js', 'React', 'TypeScript', 'Node.js', 'PostgreSQL'],
   },
   about: {
     sectionTitle: 'Обо мне',
@@ -76,6 +82,7 @@ export const ru = {
     categories: [
       {
         title: 'Frontend',
+        icon: 'frontend',
         items: [
           'JavaScript',
           'TypeScript',
@@ -90,10 +97,12 @@ export const ru = {
       },
       {
         title: 'Backend',
+        icon: 'backend',
         items: ['Node.js', 'Nest.js', 'Express', 'PostgreSQL', 'SQLite', 'REST API'],
       },
       {
         title: 'DevOps',
+        icon: 'devops',
         items: ['Git', 'Docker', 'Nginx', 'Linux', 'CI/CD'],
       },
     ],
@@ -173,6 +182,7 @@ export const ru = {
       duration: 'Время',
       team: 'Команда',
       impact: 'Результат',
+      caseStudyHint: 'Открыть разбор кейса',
     },
     list: [
       {
@@ -243,8 +253,8 @@ export const ru = {
           { name: 'Prisma', level: 'intermediate', description: 'ORM для баз данных', projects: 1 },
         ],
         imageUrl: '/HR.png',
-        href: 'https://kebab-omega.vercel.app/',
-        demoUrl: 'https://kebab-omega.vercel.app/',
+        href: '/demo/hr',
+        demoUrl: '/demo/hr',
         sourceUrl: 'https://github.com/gtompel/hr-system',
         caseStudyKey: 'hrSystem',
       },
@@ -277,8 +287,8 @@ export const ru = {
           { name: 'React Hook Form', level: 'expert', description: '+ Zod валидация', projects: 3 },
         ],
         imageUrl: '/Duel.png',
-        href: 'https://duel2hero.vercel.app/',
-        demoUrl: 'https://duel2hero.vercel.app/',
+        href: '/demo/gto',
+        demoUrl: '/demo/gto',
         sourceUrl: 'https://github.com/gtompel/duel2hero',
         caseStudyKey: 'gto',
       },
@@ -310,6 +320,32 @@ export const ru = {
         demoUrl: 'https://to-do-omega-tan.vercel.app/',
         sourceUrl: 'https://github.com/gtompel/ToDo.git',
         caseStudyKey: 'itsm',
+      },
+      {
+        key: 'fitportal',
+        title: 'FitPortal',
+        description:
+          'Персональный фитнес-портал с тренировками, блогом, планами питания и кабинетом пользователя',
+        role: 'Full-stack разработчик',
+        duration: '3 месяца',
+        teamSize: 'Соло',
+        impact: 'Собрал единый кабинет для тренировок, питания и прогресса без отдельного бэкенда в демо',
+        metrics: [
+          'Каталог тренировок',
+          'Блог и планы питания',
+          'Роли admin/user',
+          'Планировщик занятий',
+        ],
+        technologies: [
+          { name: 'Next.js', level: 'expert', description: 'App Router', projects: 3 },
+          { name: 'NextAuth', level: 'advanced', description: 'Сессии и роли', projects: 1 },
+          { name: 'Tailwind CSS', level: 'expert', description: 'Стилизация UI', projects: 4 },
+          { name: 'TypeScript', level: 'expert', description: 'Типизация', projects: 3 },
+        ],
+        imageUrl: '/demo/fitportal/Man.png',
+        href: '/demo/fitportal',
+        demoUrl: '/demo/fitportal',
+        sourceUrl: 'https://github.com/gtompel/FitPortal',
       },
     ],
   },
@@ -360,6 +396,29 @@ export const ru = {
   contact: {
     sectionTitle: 'Связаться со мной',
     description: 'Заинтересованы в сотрудничестве? Свяжитесь со мной любым удобным способом',
+    links: [
+      {
+        id: 'email',
+        label: 'Email',
+        value: 'quimpik@yandex.ru',
+        href: 'mailto:quimpik@yandex.ru',
+        icon: 'mail',
+      },
+      {
+        id: 'telegram',
+        label: 'Telegram',
+        value: '@gtompel',
+        href: 'https://t.me/gtompel',
+        icon: 'send',
+      },
+      {
+        id: 'github',
+        label: 'GitHub',
+        value: 'github.com/gtompel',
+        href: 'https://github.com/gtompel',
+        icon: 'github',
+      },
+    ],
     form: {
       nameLabel: 'Имя',
       emailLabel: 'Email',
@@ -386,8 +445,8 @@ export const ru = {
     github: 'GitHub',
     cv: 'CV',
     editCV: 'Редактировать CV',
-    hideTestimonials: 'Скрыть отзывы',
-    showTestimonials: 'Показать отзывы',
+    editPortfolio: 'Редактировать портфолио',
+
     downloadSuccessTitle: 'CV успешно скачан!',
     downloadSuccessDescription: 'HTML файл сохранен в папке загрузок',
     downloadErrorTitle: 'Ошибка при генерации CV',

@@ -24,7 +24,7 @@ export function LanguageSwitcher() {
           type="button"
           size="sm"
           variant={language === code ? 'default' : 'ghost'}
-          className="px-3 min-w-[44px]"
+          className="min-w-11 rounded-full px-3"
           onClick={() => handleChange(code)}
         >
           {code.toUpperCase()}

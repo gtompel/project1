@@ -1,0 +1,98 @@
+/* Scoped demo styles for demo-fitportal */
+.demo-fitportal {
+  min-height: calc(100vh - 3rem);
+  font-family: inherit;
+  --background: 0 0% 100%;
+  --foreground: 0 0% 3.9%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 3.9%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 3.9%;
+  --primary: 160 100% 25%;
+  --primary-foreground: 0 0% 98%;
+  --secondary: 170 70% 85%;
+  --secondary-foreground: 0 0% 9%;
+  --muted: 0 0% 96.1%;
+  --muted-foreground: 0 0% 45.1%;
+  --accent: 160 100% 35%;
+  --accent-foreground: 0 0% 98%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 0 0% 89.8%;
+  --input: 0 0% 89.8%;
+  --ring: 0 0% 3.9%;
+  --chart-1: 12 76% 61%;
+  --chart-2: 173 58% 39%;
+  --chart-3: 197 37% 24%;
+  --chart-4: 43 74% 66%;
+  --chart-5: 27 87% 67%;
+  --radius: 0.5rem;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+.dark .demo-fitportal,
+.demo-fitportal.dark {
+  --background: 0 0% 3.9%;
+  --foreground: 0 0% 98%;
+  --card: 0 0% 3.9%;
+  --card-foreground: 0 0% 98%;
+  --popover: 0 0% 3.9%;
+  --popover-foreground: 0 0% 98%;
+  --primary: 160 100% 35%;
+  --primary-foreground: 0 0% 98%;
+  --secondary: 170 70% 85%;
+  --secondary-foreground: 0 0% 98%;
+  --muted: 0 0% 14.9%;
+  --muted-foreground: 0 0% 63.9%;
+  --accent: 160 100% 25%;
+  --accent-foreground: 0 0% 98%;
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 0 0% 14.9%;
+  --input: 0 0% 14.9%;
+  --ring: 0 0% 83.1%;
+}
+
+.demo-fitportal * {
+  border-color: hsl(var(--border));
+}
+
+.demo-fitportal img,
+.demo-fitportal .next-image {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.demo-fitportal .gradient-emerald {
+  background: linear-gradient(135deg, hsl(160, 100%, 25%), hsl(160, 100%, 35%));
+}
+
+.demo-fitportal .gradient-mint {
+  background: linear-gradient(135deg, hsl(170, 70%, 85%), hsl(160, 100%, 35%));
+}
+
+.demo-fitportal .button-hover {
+  transition: all 0.3s ease;
+}
+
+.demo-fitportal .button-hover:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 20px hsl(160 100% 45% / 0.4);
+}
+
+.demo-fitportal .button-touch {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+}
+
+.demo-fitportal header.sticky {
+  top: 3rem;
+}
+
+.demo-fitportal .text-dark-green {
+  color: hsl(160 100% 22%);
+}

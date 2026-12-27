@@ -4,9 +4,10 @@ import { ThemeProvider } from '@/components/theme-provider';
 import { StructuredData } from '@/components/structured-data';
 import { Toaster } from '@/components/ui/toaster';
 import { LanguageProvider } from '@/components/language-provider';
+import { DemoModulesProvider } from '@/components/demo-modules-provider';
 
 // My
-import { Analytics } from '@vercel/analytics/react';
+import { Analytics } from '@vercel/analytics/next';
 import { ReactNode } from 'react';
 
 const jetbrain = JetBrains_Mono({
@@ -91,7 +92,7 @@ export const viewport = {
   maximumScale: 5,
   viewportFit: 'cover' as const,
   themeColor: [
-    { media: '(prefers-color-scheme: dark)', color: '#0b1220' },
+    { media: '(prefers-color-scheme: dark)', color: '#282a36' },
     { media: '(prefers-color-scheme: light)', color: '#ffffff' },
   ],
 };
@@ -102,7 +103,7 @@ interface RootLayoutProps {
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <html lang="ru" suppressHydrationWarning>
+    <html lang="ru" suppressHydrationWarning data-scroll-behavior="smooth">
       <head>
         <StructuredData />
       </head>
@@ -114,9 +115,11 @@ export default function RootLayout({ children }: RootLayoutProps) {
           disableTransitionOnChange
         >
           <LanguageProvider>
-            <Analytics />
-            {children}
-            <Toaster />
+            <DemoModulesProvider>
+              <Analytics />
+              {children}
+              <Toaster />
+            </DemoModulesProvider>
           </LanguageProvider>
         </ThemeProvider>
       </body>

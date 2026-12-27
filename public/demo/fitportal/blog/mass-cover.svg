@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="600" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="55%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.3" cy="0.2" r="0.75">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.85" cy="0.95" r="0.6">
+      <stop offset="0%" stop-color="#3b0764" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#3b0764" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect width="800" height="600" fill="url(#glow)"/>
+  <rect width="800" height="600" fill="url(#glow2)"/>
+
+  <circle cx="150" cy="130" r="170" fill="none" stroke="#ffffff" stroke-opacity="0.13" stroke-width="2"/>
+  <circle cx="670" cy="480" r="190" fill="none" stroke="#ffffff" stroke-opacity="0.1" stroke-width="2"/>
+
+  <ellipse cx="400" cy="510" rx="210" ry="26" fill="#3b0764" fill-opacity="0.3"/>
+
+  <!-- тарелка с белковой едой -->
+  <circle cx="400" cy="310" r="190" fill="#ffffff"/>
+  <circle cx="400" cy="310" r="150" fill="#f5f3ff"/>
+  <circle cx="400" cy="310" r="150" fill="none" stroke="#ddd6fe" stroke-width="6"/>
+
+  <!-- стейк -->
+  <path d="M300 330 C 300 250 380 220 450 250 C 520 280 520 360 460 390 C 400 420 300 400 300 330 Z" fill="#fb7185"/>
+  <path d="M330 320 C 340 270 400 255 450 275" fill="none" stroke="#fecdd3" stroke-width="10" stroke-linecap="round"/>
+  <!-- яйцо -->
+  <ellipse cx="470" cy="380" rx="58" ry="40" fill="#ffffff"/>
+  <circle cx="470" cy="380" r="22" fill="#fbbf24"/>
+  <!-- зелень -->
+  <path d="M280 280 C 300 240 350 230 370 260 C 350 280 310 300 280 280 Z" fill="#4ade80"/>
+
+  <!-- блики -->
+  <path d="M600 180 l16 -38 l12 26 l18 -34 l10 46" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="180" cy="360" r="10" fill="#ffffff" fill-opacity="0.4"/>
+  <circle cx="650" cy="320" r="7" fill="#ffffff" fill-opacity="0.35"/>
+</svg>

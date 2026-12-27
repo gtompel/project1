@@ -19,7 +19,6 @@ export function ProgressiveImage({
   src,
   alt,
   className = '',
-  placeholder,
   width = 400,
   height = 200,
   priority = false,

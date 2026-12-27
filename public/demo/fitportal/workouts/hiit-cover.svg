@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="600" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="55%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#facc15"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.65" cy="0.25" r="0.75">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.1" cy="0.95" r="0.6">
+      <stop offset="0%" stop-color="#7f1d1d" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#7f1d1d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect width="800" height="600" fill="url(#glow)"/>
+  <rect width="800" height="600" fill="url(#glow2)"/>
+
+  <circle cx="160" cy="140" r="170" fill="none" stroke="#ffffff" stroke-opacity="0.13" stroke-width="2"/>
+  <circle cx="660" cy="470" r="190" fill="none" stroke="#ffffff" stroke-opacity="0.1" stroke-width="2"/>
+
+  <!-- молния -->
+  <path d="M430 90 L300 330 L390 330 L350 510 L520 260 L425 260 Z" fill="#ffffff" fill-opacity="0.92"/>
+  <path d="M430 90 L300 330 L390 330 L350 510 L520 260 L425 260 Z" fill="none" stroke="#fff7ed" stroke-opacity="0.5" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- лучи -->
+  <g stroke="#ffffff" stroke-opacity="0.5" stroke-width="10" stroke-linecap="round">
+    <line x1="560" y1="130" x2="620" y2="80"/>
+    <line x1="600" y1="210" x2="690" y2="190"/>
+    <line x1="150" y1="440" x2="80" y2="480"/>
+    <line x1="210" y1="500" x2="170" y2="560"/>
+  </g>
+  <circle cx="620" cy="340" r="10" fill="#ffffff" fill-opacity="0.45"/>
+  <circle cx="180" cy="250" r="7" fill="#ffffff" fill-opacity="0.35"/>
+</svg>

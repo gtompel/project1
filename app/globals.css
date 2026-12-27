@@ -1,6 +1,7 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@import "tw-animate-css";
+@config "../tailwind.config.js";
+@custom-variant dark (&:is(.dark *));
 
 @layer base {
   :root {
@@ -36,36 +37,37 @@
     --warning-foreground: 48 96% 89%;
   }
 
+  /* Тёмная тема в палитре Dracula */
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 217.2 91.2% 59.8%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 224.3 76.3% 48%;
+    --background: 231 15% 18%;
+    --foreground: 60 30% 96%;
+    --card: 231 15% 21%;
+    --card-foreground: 60 30% 96%;
+    --popover: 232 14% 23%;
+    --popover-foreground: 60 30% 96%;
+    --primary: 265 89% 78%;
+    --primary-foreground: 231 15% 18%;
+    --secondary: 232 14% 31%;
+    --secondary-foreground: 60 30% 96%;
+    --muted: 232 14% 26%;
+    --muted-foreground: 225 25% 68%;
+    --accent: 232 14% 31%;
+    --accent-foreground: 60 30% 96%;
+    --destructive: 0 100% 67%;
+    --destructive-foreground: 231 15% 18%;
+    --border: 232 14% 31%;
+    --input: 232 14% 33%;
+    --ring: 265 89% 78%;
 
-    /* Фирменные цвета портфолио для темной темы */
-    --brand: 217.2 91.2% 59.8%;
-    --brand-foreground: 222.2 47.4% 11.2%;
-    --brand-secondary: 217.2 32.6% 17.5%;
-    --brand-accent: 224.3 76.3% 48%;
-    --success: 142 76% 36%;
-    --success-foreground: 138 62% 47%;
-    --warning: 38 92% 50%;
-    --warning-foreground: 48 96% 89%;
+    /* Фирменные цвета портфолио для темной темы (Dracula) */
+    --brand: 191 97% 77%;
+    --brand-foreground: 231 15% 18%;
+    --brand-secondary: 232 14% 31%;
+    --brand-accent: 326 100% 74%;
+    --success: 135 94% 65%;
+    --success-foreground: 135 94% 65%;
+    --warning: 65 92% 76%;
+    --warning-foreground: 60 30% 96%;
   }
 }
 
@@ -215,8 +217,8 @@
   }
 
   .dark .glass {
-    background: rgba(0, 0, 0, 0.3);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(40, 42, 54, 0.72);
+    border: 1px solid rgba(189, 147, 249, 0.22);
   }
 
   /* Плавные переходы для reveal анимаций */
@@ -281,9 +283,27 @@
 
   /* Градиентные тексты для акцентов */
   .gradient-text {
-    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary)) / 0.8 100%);
+    background: linear-gradient(
+      135deg,
+      hsl(var(--primary)) 0%,
+      color-mix(in srgb, hsl(var(--primary)) 80%, transparent) 100%
+    );
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+  }
+
+  /* Фоновая сетка для hero-секции */
+  .bg-grid-pattern {
+    background-image:
+      linear-gradient(to right, hsl(var(--border) / 0.6) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--border) / 0.6) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .dark .bg-grid-pattern {
+    background-image:
+      linear-gradient(to right, hsl(var(--border) / 0.55) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--border) / 0.55) 1px, transparent 1px);
   }
 }

@@ -24,7 +24,7 @@ export function GradientIcon({
   return (
     <div
       className={cn(
-        'inline-block bg-gradient-to-r from-primary to-primary/60 p-[2px]',
+        'inline-block bg-linear-to-r from-primary to-primary/60 p-[2px]',
         roundedClass,
         className,
       )}

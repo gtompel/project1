@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 interface UseScrollRevealOptions {
   threshold?: number;
@@ -11,11 +11,12 @@ interface UseScrollRevealOptions {
 export function useScrollReveal(options: UseScrollRevealOptions = {}) {
   const { threshold = 0.1, rootMargin = '0px', once = true } = options;
 
-  const ref = useRef<HTMLElement>(null);
+  // Callback-ref: observer переподключается, даже если секция появилась позже
+  // (например, после гидратации или включения через редактор).
+  const [element, setElement] = useState<HTMLElement | null>(null);
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    const element = ref.current;
     if (!element) return;
 
     const observer = new IntersectionObserver(
@@ -40,7 +41,7 @@ export function useScrollReveal(options: UseScrollRevealOptions = {}) {
     return () => {
       observer.disconnect();
     };
-  }, [threshold, rootMargin, once]);
+  }, [element, threshold, rootMargin, once]);
 
-  return { ref, isVisible };
+  return { elementRef: setElement, isVisible };
 }

@@ -55,10 +55,10 @@ export function Testimonials({ testimonials, className = '' }: TestimonialsProps
         <CarouselContent className="-ml-2 md:-ml-4">
           {testimonials.map((testimonial) => (
             <CarouselItem key={testimonial.id} className="pl-2 md:pl-4 md:basis-1/2 lg:basis-1/3">
-              <Card className="h-full border-2 card-hover">
+              <Card className="h-full rounded-2xl border bg-card/70 shadow-sm backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
                 <CardContent className="p-6 flex flex-col h-full">
                   <div className="flex items-start gap-3 mb-4">
-                    <Avatar className="h-12 w-12 border-2 border-primary/20">
+                    <Avatar className="h-12 w-12 border-2 border-primary/30">
                       {testimonial.avatar ? (
                         <AvatarImage src={testimonial.avatar} alt={testimonial.name} />
                       ) : null}
@@ -69,7 +69,7 @@ export function Testimonials({ testimonials, className = '' }: TestimonialsProps
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between mb-1">
                         <h4 className="font-semibold text-sm truncate">{testimonial.name}</h4>
-                        <Quote className="h-4 w-4 text-primary/40 flex-shrink-0 ml-2" />
+                        <Quote className="h-4 w-4 text-primary/40 shrink-0 ml-2" />
                       </div>
                       <p className="text-xs text-muted-foreground truncate">
                         {testimonial.role}
@@ -94,11 +94,14 @@ export function Testimonials({ testimonials, className = '' }: TestimonialsProps
                   )}
 
                   <p className="text-sm text-muted-foreground leading-relaxed flex-1 mb-3">
-                    "{testimonial.content}"
+                    &quot;{testimonial.content}&quot;
                   </p>
 
                   {testimonial.project && (
-                    <Badge variant="outline" className="text-xs w-fit">
+                    <Badge
+                      variant="secondary"
+                      className="w-fit rounded-full border border-primary/20 bg-primary/10 text-xs text-primary"
+                    >
                       {testimonial.project}
                     </Badge>
                   )}

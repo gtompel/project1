@@ -23,15 +23,15 @@ export function CollapsibleSection({
     <Collapsible open={isOpen} onOpenChange={setIsOpen} className={className}>
       <CollapsibleTrigger asChild>
         <Button
-          variant="ghost"
-          className="w-full justify-center p-4 md:p-0 md:justify-start md:bg-transparent hover:bg-muted/50 md:hover:bg-transparent"
+          variant="outline"
+          size="sm"
+          aria-label={title}
+          className="mb-3 ml-auto flex h-9 w-9 rounded-full text-muted-foreground md:hidden"
         >
-          <div className="md:hidden">
-            {isOpen ? <ChevronUp className="h-5 w-5" /> : <ChevronDown className="h-5 w-5" />}
-          </div>
+          {isOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
         </Button>
       </CollapsibleTrigger>
-      <CollapsibleContent className="px-4 md:px-0 pb-4 md:pb-0">{children}</CollapsibleContent>
+      <CollapsibleContent className="pb-2 md:pb-0">{children}</CollapsibleContent>
     </Collapsible>
   );
 }

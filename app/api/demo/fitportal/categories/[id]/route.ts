@@ -1,0 +1,56 @@
+import { NextResponse } from 'next/server';
+import { getServerSession } from 'next-auth';
+import { authOptions } from '@fit/lib/auth';
+import { db } from '@fit/lib/db';
+
+export async function PATCH(
+  req: Request,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  const resolvedParams = await params
+  try {
+    const session = await getServerSession(authOptions);
+
+    if (!session?.user || session.user.role !== 'ADMIN') {
+      return new NextResponse('Unauthorized', { status: 401 });
+    }
+
+    const body = await req.json();
+    const { name, slug, description } = body;
+
+    if (!name || !slug || !description) {
+      return new NextResponse('Missing required fields', { status: 400 });
+    }
+
+    const category = await db.category.update({
+      where: { id: resolvedParams.id },
+      data: { name, slug, description },
+    });
+
+    return NextResponse.json(category);
+  } catch  {
+    return new NextResponse('Internal error', { status: 500 });
+  }
+}
+
+export async function DELETE(
+  req: Request,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  const resolvedParams = await params
+  try {
+    const session = await getServerSession(authOptions);
+
+    if (!session?.user || session.user.role !== 'ADMIN') {
+      return new NextResponse('Unauthorized', { status: 401 });
+    }
+
+    await db.category.delete({
+      where: { id: resolvedParams.id },
+    });
+
+    return new NextResponse(null, { status: 204 });
+  } catch  {
+    return new NextResponse('Internal error', { status: 500 });
+  }
+} 

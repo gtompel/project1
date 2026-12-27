@@ -1,6 +1,13 @@
 import { NextResponse } from 'next/server';
 import pkg from '@/package.json';
 
+type PackageManifest = {
+  dependencies?: Record<string, string>;
+  devDependencies?: Record<string, string>;
+};
+
+const manifest = pkg as PackageManifest;
+
 export const runtime = 'nodejs';
 
 export async function GET(request: Request) {
@@ -16,13 +23,16 @@ export async function GET(request: Request) {
   }
   // Gather environment/build info (best-effort)
   const nextVersion =
-    (pkg as any).dependencies?.next || (pkg as any).devDependencies?.next || 'unknown';
-  const reactVersion = (pkg as any).dependencies?.react || 'unknown';
+    manifest.dependencies?.next || manifest.devDependencies?.next || 'unknown';
+  const reactVersion = manifest.dependencies?.react || 'unknown';
   const vercelEnv = process.env.VERCEL_ENV || null;
   const vercel = !!process.env.VERCEL;
   const commitSha = process.env.VERCEL_GIT_COMMIT_SHA || null;
 
-  const deps = (pkg as any).dependencies || {};
+  const deps = {
+    ...(manifest.dependencies || {}),
+    ...(manifest.devDependencies || {}),
+  };
   const usedAPIs = {
     vercelAnalytics: Boolean(deps['@vercel/analytics']),
     stripe: Boolean(deps['@stripe/stripe-js']) || Boolean(deps['@stripe/react-stripe-js']),

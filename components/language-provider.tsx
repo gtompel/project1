@@ -29,19 +29,21 @@ export function LanguageProvider({ children }: LanguageProviderProps) {
   const [language, setLanguage] = useState<Language>(DEFAULT_LANGUAGE);
 
   useEffect(() => {
-    const stored = readStoredLanguage();
-    if (stored) {
-      setLanguage(stored);
-      return;
-    }
-    const detected = detectBrowserLanguage();
-    setLanguage(detected);
-    if (typeof window !== 'undefined') {
-      window.localStorage.setItem(LANGUAGE_STORAGE_KEY, detected);
-    }
-    if (typeof document !== 'undefined') {
-      document.cookie = `${LANGUAGE_COOKIE_KEY}=${detected};path=/;max-age=31536000`;
-    }
+    queueMicrotask(() => {
+      const stored = readStoredLanguage();
+      if (stored) {
+        setLanguage(stored);
+        return;
+      }
+      const detected = detectBrowserLanguage();
+      setLanguage(detected);
+      if (typeof window !== 'undefined') {
+        window.localStorage.setItem(LANGUAGE_STORAGE_KEY, detected);
+      }
+      if (typeof document !== 'undefined') {
+        document.cookie = `${LANGUAGE_COOKIE_KEY}=${detected};path=/;max-age=31536000`;
+      }
+    });
   }, []);
 
   useEffect(() => {

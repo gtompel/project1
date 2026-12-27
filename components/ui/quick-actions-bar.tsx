@@ -2,21 +2,20 @@
 import React, { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { Download, MessageSquare, FileCode, Github, ChevronUp, Eye, EyeOff } from 'lucide-react';
-import { cvData } from '@/lib/cv-data';
+import { Download, MessageSquare, FileCode, ChevronUp, Pencil } from 'lucide-react';
+import { Github } from '@/components/icons/github';
+import { cvData, type CVData } from '@/lib/cv-data';
 import { useToast } from '@/hooks/use-toast';
 import { useLanguage } from '@/components/language-provider';
 
 interface QuickActionsBarProps {
   onCVEdit?: () => void;
-  onToggleTestimonials?: () => void;
-  isTestimonialsVisible?: boolean;
+  onPortfolioEdit?: () => void;
 }
 
 export function QuickActionsBar({
   onCVEdit,
-  onToggleTestimonials,
-  isTestimonialsVisible = true,
+  onPortfolioEdit,
 }: QuickActionsBarProps) {
   const [isVisible, setIsVisible] = useState(false);
   const [isDesktop, setIsDesktop] = useState(false);
@@ -88,7 +87,7 @@ export function QuickActionsBar({
         description: labels.downloadSuccessDescription,
         duration: 5000,
       });
-    } catch (error) {
+    } catch  {
       toast({
         title: labels.downloadErrorTitle,
         description: labels.downloadErrorDescription,
@@ -99,7 +98,7 @@ export function QuickActionsBar({
   };
 
   // Функция для генерации HTML контента CV (используется в preview и download)
-  const generateCVHTMLFromData = (data: any) => {
+  const generateCVHTMLFromData = (data: CVData) => {
     return `
       <!DOCTYPE html>
       <html>
@@ -166,7 +165,7 @@ export function QuickActionsBar({
           <h2>Опыт работы</h2>
           ${data.experience
             .map(
-              (exp: any) => `
+              (exp) => `
             <div class="experience-item">
               <h4>${exp.company} (${exp.period})</h4>
               <p><strong>${exp.position}</strong></p>
@@ -191,8 +190,8 @@ export function QuickActionsBar({
   if (!isVisible || !isDesktop) return null;
 
   return (
-    <Card className="fixed top-1/2 right-6 z-50 -translate-y-1/2 shadow-lg border-2">
-      <div className="flex flex-col gap-2 p-2">
+    <Card className="fixed top-1/2 right-4 z-50 -translate-y-1/2 rounded-2xl border bg-card/80 shadow-xl backdrop-blur-xl">
+      <div className="flex flex-col gap-1.5 p-1.5">
         <Button
           size="sm"
           variant="outline"
@@ -255,19 +254,10 @@ export function QuickActionsBar({
               size="sm"
               variant="outline"
               className="w-full justify-start gap-2 min-h-[44px] touch-manipulation"
-              onClick={onToggleTestimonials}
+              onClick={onPortfolioEdit}
             >
-              {isTestimonialsVisible ? (
-                <>
-                  <EyeOff className="h-4 w-4" />
-                  <span className="hidden sm:inline">{labels.hideTestimonials}</span>
-                </>
-              ) : (
-                <>
-                  <Eye className="h-4 w-4" />
-                  <span className="hidden sm:inline">{labels.showTestimonials}</span>
-                </>
-              )}
+              <Pencil className="h-4 w-4" />
+              <span className="hidden sm:inline">{labels.editPortfolio}</span>
             </Button>
           </>
         )}

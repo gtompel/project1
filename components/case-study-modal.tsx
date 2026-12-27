@@ -28,7 +28,7 @@ interface CaseStudyModalProps {
   isOpen: boolean;
   onClose: () => void;
   projectName: string;
-  caseStudyData: {
+  caseStudyData?: {
     title: string;
     goal: string;
     context: {
@@ -38,44 +38,11 @@ interface CaseStudyModalProps {
       technologies: string[];
     };
     achievements: string[];
-    architecture: {
-      frontend: string;
-      styling: string;
-      database: string;
-      backend: string;
-      integrations: string;
-      access: string;
-      monitoring: string;
-    };
-    modules: {
-      monitoring: string[];
-      reporting: string[];
-      access: string[];
-      automation: string[];
-      integrations: string[];
-      performance: string[];
-    };
-    technical: {
-      architecture: string;
-      development: string;
-      security: string;
-      testing: string;
-      performance: string;
-      documentation: string;
-    };
-    results: {
-      efficiency: string;
-      response: string;
-      processes: string;
-      integrations: string;
-      requests: string;
-      system: string;
-    };
-    scenarios: {
-      operator: string[];
-      admin: string[];
-      manager: string[];
-    };
+    architecture: Record<string, string>;
+    modules: Record<string, string[]>;
+    technical: Record<string, string>;
+    results: Record<string, string>;
+    scenarios: Record<string, string[]>;
     improvements: string[];
     presentation: string[];
   };
@@ -84,22 +51,20 @@ interface CaseStudyModalProps {
 export function CaseStudyModal({
   isOpen,
   onClose,
-  projectName,
   caseStudyData,
 }: CaseStudyModalProps) {
-  // Проверяем, что caseStudyData существует
+  const { translations } = useLanguage();
+  const dict = translations.caseStudyModal;
+
   if (!caseStudyData) {
     return null;
   }
 
-  const { translations } = useLanguage();
-  const dict = translations.caseStudyModal;
-
   return (
-    <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="glass max-w-6xl max-h-[90vh] overflow-y-auto">
-        <DialogHeader>
-          <DialogTitle className="text-3xl font-bold text-center mb-4">
+    <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
+      <DialogContent className="max-h-[90vh] w-[calc(100%-2rem)] max-w-5xl overflow-y-auto rounded-2xl border bg-background/95 p-5 shadow-2xl backdrop-blur-xl sm:p-7">
+        <DialogHeader className="mb-2 text-center">
+          <DialogTitle className="mb-2 bg-linear-to-r from-foreground to-primary bg-clip-text text-center text-2xl font-bold text-transparent sm:text-3xl">
             {caseStudyData.title}
           </DialogTitle>
           <DialogDescription className="text-center text-muted-foreground">
@@ -109,8 +74,8 @@ export function CaseStudyModal({
 
         <div className="space-y-8">
           {/* Цель проекта */}
-          <Card>
-            <CardHeader>
+          <Card className="rounded-2xl border bg-card/60 shadow-sm">
+            <CardHeader className="pb-3">
               <CardTitle className="flex items-center gap-2">
                 <Target className="h-5 w-5 text-primary" />
                 {dict.goalTitle}
@@ -122,8 +87,8 @@ export function CaseStudyModal({
           </Card>
 
           {/* Контекст */}
-          <Card>
-            <CardHeader>
+          <Card className="rounded-2xl border bg-card/60 shadow-sm">
+            <CardHeader className="pb-3">
               <CardTitle className="flex items-center gap-2">
                 <Users className="h-5 w-5 text-primary" />
                 {dict.contextTitle}
@@ -158,8 +123,8 @@ export function CaseStudyModal({
           </Card>
 
           {/* Достижения */}
-          <Card>
-            <CardHeader>
+          <Card className="rounded-2xl border bg-card/60 shadow-sm">
+            <CardHeader className="pb-3">
               <CardTitle className="flex items-center gap-2">
                 <Award className="h-5 w-5 text-primary" />
                 {dict.achievementsTitle}
@@ -168,8 +133,8 @@ export function CaseStudyModal({
             <CardContent>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {caseStudyData.achievements.map((achievement, i) => (
-                  <div key={i} className="flex items-start gap-3 p-4 bg-muted/50 rounded-lg">
-                    <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
+                  <div key={i} className="flex items-start gap-3 rounded-xl border bg-muted/40 p-4">
+                    <CheckCircle className="mt-0.5 h-5 w-5 shrink-0 text-emerald-500" />
                     <span className="text-sm">{achievement}</span>
                   </div>
                 ))}
@@ -178,8 +143,8 @@ export function CaseStudyModal({
           </Card>
 
           {/* Архитектура решения */}
-          <Card>
-            <CardHeader>
+          <Card className="rounded-2xl border bg-card/60 shadow-sm">
+            <CardHeader className="pb-3">
               <CardTitle className="flex items-center gap-2">
                 <Database className="h-5 w-5 text-primary" />
                 {dict.architectureTitle}
@@ -200,8 +165,8 @@ export function CaseStudyModal({
           </Card>
 
           {/* Ключевые модули */}
-          <Card>
-            <CardHeader>
+          <Card className="rounded-2xl border bg-card/60 shadow-sm">
+            <CardHeader className="pb-3">
               <CardTitle className="flex items-center gap-2">
                 <Workflow className="h-5 w-5 text-primary" />
                 {dict.modulesTitle}
@@ -238,8 +203,8 @@ export function CaseStudyModal({
           </Card>
 
           {/* Технические решения */}
-          <Card>
-            <CardHeader>
+          <Card className="rounded-2xl border bg-card/60 shadow-sm">
+            <CardHeader className="pb-3">
               <CardTitle className="flex items-center gap-2">
                 <Zap className="h-5 w-5 text-primary" />
                 {dict.technicalTitle}
@@ -260,8 +225,8 @@ export function CaseStudyModal({
           </Card>
 
           {/* Результаты и бизнес-цели */}
-          <Card>
-            <CardHeader>
+          <Card className="rounded-2xl border bg-card/60 shadow-sm">
+            <CardHeader className="pb-3">
               <CardTitle className="flex items-center gap-2">
                 <TrendingUp className="h-5 w-5 text-primary" />
                 {dict.resultsTitle}
@@ -270,8 +235,8 @@ export function CaseStudyModal({
             <CardContent>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {Object.entries(caseStudyData.results).map(([key, value]) => (
-                  <div key={key} className="text-center p-4 bg-muted/50 rounded-lg">
-                    <h4 className="font-semibold mb-2 capitalize">
+                  <div key={key} className="rounded-xl border bg-muted/40 p-4 text-center">
+                    <h4 className="mb-2 font-semibold capitalize">
                       {dict.resultLabels[key as keyof typeof dict.resultLabels] ?? key}:
                     </h4>
                     <p className="text-sm text-muted-foreground">{value}</p>
@@ -282,8 +247,8 @@ export function CaseStudyModal({
           </Card>
 
           {/* Пользовательские сценарии */}
-          <Card>
-            <CardHeader>
+          <Card className="rounded-2xl border bg-card/60 shadow-sm">
+            <CardHeader className="pb-3">
               <CardTitle className="flex items-center gap-2">
                 <Users className="h-5 w-5 text-primary" />
                 {dict.scenariosTitle}
@@ -314,8 +279,8 @@ export function CaseStudyModal({
           </Card>
 
           {/* Пути улучшения */}
-          <Card>
-            <CardHeader>
+          <Card className="rounded-2xl border bg-card/60 shadow-sm">
+            <CardHeader className="pb-3">
               <CardTitle className="flex items-center gap-2">
                 <Clock className="h-5 w-5 text-primary" />
                 {dict.improvementsTitle}
@@ -334,8 +299,8 @@ export function CaseStudyModal({
           </Card>
 
           {/* Как использовать в докладе */}
-          <Card className="bg-primary/5 border-primary/20">
-            <CardHeader>
+          <Card className="rounded-2xl border-primary/20 bg-primary/5 shadow-sm">
+            <CardHeader className="pb-3">
               <CardTitle className="flex items-center gap-2 text-primary">
                 <Award className="h-5 w-5" />
                 {dict.presentationTitle}
