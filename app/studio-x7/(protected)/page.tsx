@@ -76,8 +76,7 @@ export default async function StudioDashboardPage() {
         <div className="flex items-start gap-2 rounded-lg border border-destructive/40 bg-destructive/5 p-3 text-sm text-destructive">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
           <span>
-            Хранилище недоступно: {configError}. Настройте BLOB_READ_WRITE_TOKEN (см.
-            docs/admin-setup.md).
+            Хранилище недоступно: {configError}.
           </span>
         </div>
       )}

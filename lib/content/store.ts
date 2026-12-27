@@ -23,10 +23,16 @@ export const CONTENT_TAGS: Record<ContentKind, string> = {
   portfolio: 'content:portfolio',
 };
 
+
+export function hasBlobAccess(): boolean {
+  if (process.env.BLOB_READ_WRITE_TOKEN) return true;
+  return Boolean(process.env.BLOB_STORE_ID && (process.env.VERCEL_OIDC_TOKEN || process.env.VERCEL));
+}
+
 function assertToken() {
-  if (!process.env.BLOB_READ_WRITE_TOKEN) {
+  if (!hasBlobAccess()) {
     throw new Error(
-      'BLOB_READ_WRITE_TOKEN не задан. Настройте Vercel Blob Store и переменную окружения (см. docs/admin-setup.md).',
+      'Хранилище Blob недоступно: задайте BLOB_READ_WRITE_TOKEN локально или подключите Blob Store к проекту на Vercel (см. docs/admin-setup.md).',
     );
   }
 }

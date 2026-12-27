@@ -1,4 +1,5 @@
 import { put, list, get } from '@vercel/blob';
+import { hasBlobAccess } from '@/lib/content/store';
 
 export type AuditEventType =
   | 'login-success'
@@ -19,7 +20,7 @@ export type AuditEvent = {
 const AUDIT_PREFIX = 'content/audit';
 
 function hasToken() {
-  return Boolean(process.env.BLOB_READ_WRITE_TOKEN);
+  return hasBlobAccess();
 }
 
 export async function writeAuditEvent(event: Omit<AuditEvent, 'at'>): Promise<void> {

@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { put } from '@vercel/blob';
 import { getAdminSession } from '@/lib/admin/session';
 import { writeAuditEvent } from '@/lib/admin/audit';
+import { hasBlobAccess } from '@/lib/content/store';
 
 const MAX_BYTES = 5 * 1024 * 1024;
 const ALLOWED_TYPES = new Set([
@@ -28,7 +29,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
-  if (!process.env.BLOB_READ_WRITE_TOKEN) {
+  if (!hasBlobAccess()) {
     return NextResponse.json({ error: 'Storage unavailable' }, { status: 503 });
   }
 
