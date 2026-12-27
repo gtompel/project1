@@ -444,8 +444,7 @@ export const ru = {
     projects: 'Проекты',
     github: 'GitHub',
     cv: 'CV',
-    editCV: 'Редактировать CV',
-    editPortfolio: 'Редактировать портфолио',
+
 
     downloadSuccessTitle: 'CV успешно скачан!',
     downloadSuccessDescription: 'HTML файл сохранен в папке загрузок',

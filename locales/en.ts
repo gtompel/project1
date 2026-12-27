@@ -390,8 +390,7 @@ export const en: TranslationSchema = {
     projects: 'Projects',
     github: 'GitHub',
     cv: 'CV',
-    editCV: 'Edit CV',
-    editPortfolio: 'Edit portfolio',
+
 
     downloadSuccessTitle: 'CV downloaded',
     downloadSuccessDescription: 'HTML file saved to downloads',

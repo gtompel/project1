@@ -116,7 +116,8 @@ export default function RootLayout({ children }: RootLayoutProps) {
         >
           <LanguageProvider>
             <DemoModulesProvider>
-              <Analytics />
+              {/* Скрипт аналитики существует только на Vercel — локально не подключаем */}
+              {process.env.VERCEL === '1' ? <Analytics /> : null}
               {children}
               <Toaster />
             </DemoModulesProvider>

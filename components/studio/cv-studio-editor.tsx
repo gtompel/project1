@@ -1,52 +1,42 @@
 'use client';
-import React, { useState } from 'react';
+
+import React, { useState, useTransition } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Save, Eye } from 'lucide-react';
-import { cvData, CVData } from '@/lib/cv-data';
+import { Save, Eye, Loader2 } from 'lucide-react';
+import { type CVData } from '@/lib/cv-data';
 import { generateCVHTML } from '@/lib/cv-html';
-import { PersonalForm } from './cv-editor-personal';
-import { SkillsForm } from './cv-editor-skills';
-import { ExperienceForm } from './cv-editor-experience';
-import { ProjectList } from './cv-editor-projects';
+import { PersonalForm } from '@/components/cv-editor-personal';
+import { SkillsForm } from '@/components/cv-editor-skills';
+import { ExperienceForm } from '@/components/cv-editor-experience';
+import { ProjectList } from '@/components/cv-editor-projects';
+import { useToast } from '@/hooks/use-toast';
+import type { ActionResult } from '@/app/studio-x7/(protected)/actions';
 
-export function CVEditor() {
-  const [data, setData] = useState<CVData>(cvData);
+type Props = {
+  initialData: CVData;
+  version: number;
+  onSave: (data: CVData) => Promise<ActionResult>;
+};
 
+export function CvStudioEditor({ initialData, version, onSave }: Props) {
+  const [data, setData] = useState<CVData>(initialData);
   const [showPreview, setShowPreview] = useState(false);
+  const [isPending, startTransition] = useTransition();
+  const { toast } = useToast();
 
   const updatePersonal = (field: keyof CVData['personal'], value: string) => {
-    setData((prev) => ({
-      ...prev,
-      personal: {
-        ...prev.personal,
-        [field]: value,
-      },
-    }));
+    setData((prev) => ({ ...prev, personal: { ...prev.personal, [field]: value } }));
   };
 
   const updateSkills = (field: keyof CVData['skills'], value: string) => {
-    setData((prev) => ({
-      ...prev,
-      skills: {
-        ...prev.skills,
-        [field]: value,
-      },
-    }));
+    setData((prev) => ({ ...prev, skills: { ...prev.skills, [field]: value } }));
   };
 
   const addExperience = () => {
     setData((prev) => ({
       ...prev,
-      experience: [
-        ...prev.experience,
-        {
-          company: '',
-          period: '',
-          position: '',
-          description: '',
-        },
-      ],
+      experience: [...prev.experience, { company: '', period: '', position: '', description: '' }],
     }));
   };
 
@@ -58,17 +48,11 @@ export function CVEditor() {
   };
 
   const removeExperience = (index: number) => {
-    setData((prev) => ({
-      ...prev,
-      experience: prev.experience.filter((_, i) => i !== index),
-    }));
+    setData((prev) => ({ ...prev, experience: prev.experience.filter((_, i) => i !== index) }));
   };
 
   const addProject = () => {
-    setData((prev) => ({
-      ...prev,
-      projects: [...prev.projects, ''],
-    }));
+    setData((prev) => ({ ...prev, projects: [...prev.projects, ''] }));
   };
 
   const updateProject = (index: number, value: string) => {
@@ -79,35 +63,37 @@ export function CVEditor() {
   };
 
   const removeProject = (index: number) => {
-    setData((prev) => ({
-      ...prev,
-      projects: prev.projects.filter((_, i) => i !== index),
-    }));
+    setData((prev) => ({ ...prev, projects: prev.projects.filter((_, i) => i !== index) }));
   };
 
   const saveData = () => {
-    // Здесь можно добавить логику сохранения данных
-    console.log('Сохраненные данные CV:', data);
-    alert('Данные CV сохранены!');
-  };
-
-  const previewCV = () => {
-    setShowPreview((value) => !value);
+    startTransition(async () => {
+      const result = await onSave(data);
+      if (result.ok) {
+        toast({ title: 'CV сохранён', description: `Опубликовано (версия ${version + 1})` });
+      } else {
+        toast({ title: 'Не удалось сохранить', description: result.error, variant: 'destructive' });
+      }
+    });
   };
 
   return (
-    <div className="max-w-4xl mx-auto p-6 space-y-6">
+    <div className="mx-auto max-w-4xl space-y-6 p-6">
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center justify-between">
             Редактор данных CV
             <div className="flex gap-2">
-              <Button onClick={previewCV} variant="outline" size="sm">
+              <Button onClick={() => setShowPreview((value) => !value)} variant="outline" size="sm">
                 <Eye className="h-4 w-4 mr-2" />
                 {showPreview ? 'Редактор' : 'Предпросмотр'}
               </Button>
-              <Button onClick={saveData} size="sm">
-                <Save className="h-4 w-4 mr-2" />
+              <Button onClick={saveData} size="sm" disabled={isPending}>
+                {isPending ? (
+                  <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                ) : (
+                  <Save className="h-4 w-4 mr-2" />
+                )}
                 Сохранить
               </Button>
             </div>

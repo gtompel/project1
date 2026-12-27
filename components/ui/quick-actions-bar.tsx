@@ -2,25 +2,16 @@
 import React, { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { Download, MessageSquare, FileCode, ChevronUp, Pencil } from 'lucide-react';
+import { Download, MessageSquare, FileCode, ChevronUp } from 'lucide-react';
 import { Github } from '@/components/icons/github';
 import { cvData, type CVData } from '@/lib/cv-data';
 import { useToast } from '@/hooks/use-toast';
 import { useLanguage } from '@/components/language-provider';
 
-interface QuickActionsBarProps {
-  onCVEdit?: () => void;
-  onPortfolioEdit?: () => void;
-}
-
-export function QuickActionsBar({
-  onCVEdit,
-  onPortfolioEdit,
-}: QuickActionsBarProps) {
+export function QuickActionsBar() {
   const [isVisible, setIsVisible] = useState(false);
   const [isDesktop, setIsDesktop] = useState(false);
   const { toast } = useToast();
-  const isDevMode = process.env.NODE_ENV === 'development';
   const { translations } = useLanguage();
   const labels = translations.quickActions;
 
@@ -59,10 +50,22 @@ export function QuickActionsBar({
     });
   };
 
-  const generateCV = () => {
+  const loadCV = async (): Promise<CVData> => {
     try {
-      // Импортируем функцию генерации HTML из CVEditor
-      const cvHTML = generateCVHTMLFromData(cvData);
+      const response = await fetch('/api/content/cv', { cache: 'no-store' });
+      if (!response.ok) return cvData;
+      const payload = (await response.json()) as { data?: CVData };
+      return payload.data ?? cvData;
+    } catch {
+      return cvData;
+    }
+  };
+
+  const generateCV = async () => {
+    try {
+      // Берём актуальный CV из студии, при недоступности хранилища — дефолтный
+      const data = await loadCV();
+      const cvHTML = generateCVHTMLFromData(data);
 
       // Создаем blob с HTML содержимым
       const blob = new Blob([cvHTML], { type: 'text/html;charset=utf-8' });
@@ -231,36 +234,13 @@ export function QuickActionsBar({
           variant="outline"
           className="w-full justify-start gap-2 min-h-[44px] touch-manipulation"
           onClick={() => {
-            generateCV();
+            void generateCV();
           }}
           data-cv-download
         >
           <Download className="h-4 w-4" />
           <span className="hidden sm:inline">{labels.cv}</span>
         </Button>
-
-        {isDevMode && (
-          <>
-            <Button
-              size="sm"
-              variant="outline"
-              className="w-full justify-start gap-2 min-h-[44px] touch-manipulation"
-              onClick={onCVEdit}
-            >
-              <FileCode className="h-4 w-4" />
-              <span className="hidden sm:inline">{labels.editCV}</span>
-            </Button>
-            <Button
-              size="sm"
-              variant="outline"
-              className="w-full justify-start gap-2 min-h-[44px] touch-manipulation"
-              onClick={onPortfolioEdit}
-            >
-              <Pencil className="h-4 w-4" />
-              <span className="hidden sm:inline">{labels.editPortfolio}</span>
-            </Button>
-          </>
-        )}
 
         <div className="border-t pt-2 mt-1">
           <Button

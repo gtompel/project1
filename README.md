@@ -47,7 +47,8 @@ lib/
 
 ## Переменные окружения
 
-Создайте `.env.local` и задайте:
+Скопируйте `.env.example` в `.env.local` и заполните значения. Полный список с пояснениями —
+в `.env.example` и `docs/admin-setup.md`. Минимум для локальной разработки:
 
 ```env
 # Базовый публичный URL (используется в sitemap/robots, OG)
@@ -56,6 +57,9 @@ NEXT_PUBLIC_SITE_URL=https://youchoice.vercel.app
 # Включить Live Dev Mode в проде (по умолчанию включён только в dev)
 NEXT_PUBLIC_LIVE_DEV=0
 ```
+
+Для админ-студии (`/_studio-x7`) дополнительно нужны `NEXTAUTH_SECRET`, `NEXTAUTH_URL`,
+`ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH` и `BLOB_READ_WRITE_TOKEN` — см. `docs/admin-setup.md`.
 
 Примечание: если `NEXT_PUBLIC_SITE_URL` пустой, `sitemap.xml` и `robots.txt` будут генерироваться с пустыми URL.
 

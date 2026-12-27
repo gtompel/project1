@@ -95,6 +95,17 @@
       transition-duration: 0ms !important;
       scroll-behavior: auto !important;
     }
+
+    /* Без анимации элементы не должны оставаться с opacity: 0 */
+    .animate-fade-in {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+
+    .reveal-hidden {
+      opacity: 1 !important;
+      transform: none !important;
+    }
   }
 
   /* Улучшенная типографика для сканирования */
@@ -192,8 +203,17 @@
   }
 
   .animate-fade-in {
-    animation: fade-in 0.8s ease-out forwards;
+    animation: fade-in 0.8s ease-out both;
     opacity: 0;
+  }
+
+  /* Если анимации отключены (экономия батареи / спец. возможности на мобильных),
+     сразу показываем контент — иначе блоки остаются невидимыми */
+  @media (prefers-reduced-motion: reduce) {
+    .animate-fade-in {
+      animation: none;
+      opacity: 1;
+    }
   }
 
   .animation-delay-200 {
